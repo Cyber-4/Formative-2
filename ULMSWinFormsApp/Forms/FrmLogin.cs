@@ -14,18 +14,17 @@ namespace ULMSWinFormsApp
             string username = txtUsername.Text;
             string password = txtPassword.Text;
 
-            // Intentional faulty validation logic (for testing scenario)
-            if (username == "admin" || password == "1234")
+            // Strict AND validation applied
+            if (username == "admin" && password == "1234")
             {
-                MessageBox.Show("Login Successful!");
-
+                MessageBox.Show("Login Successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 FrmDashboard dashboard = new FrmDashboard();
                 dashboard.Show();
                 this.Hide();
             }
             else
             {
-                MessageBox.Show("Invalid login credentials.");
+                MessageBox.Show("Invalid login credentials.", "Authentication Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

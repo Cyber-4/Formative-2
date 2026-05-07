@@ -16,26 +16,32 @@ namespace ULMSWinFormsApp.Forms
             InitializeComponent();
         }
 
-
         private void btnSaveStudent_Click(object sender, EventArgs e)
         {
-            // Intentional weak validation for testing purposes
+            // Fix: Added safe parsing for Age
+            if (!int.TryParse(txtAge.Text, out int parsedAge))
+            {
+                MessageBox.Show("Please enter a valid numeric Age.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // Fix: Added check for empty primary fields
+            if (string.IsNullOrWhiteSpace(txtStudentId.Text) || string.IsNullOrWhiteSpace(txtFullName.Text))
+            {
+                MessageBox.Show("Student ID and Full Name are required.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             Student student = new Student
             {
                 StudentId = txtStudentId.Text,
                 FullName = txtFullName.Text,
                 Email = txtEmail.Text,
-                Age = int.Parse(txtAge.Text),
+                Age = parsedAge,
                 Programme = cmbProgramme.Text
             };
 
-            txtStudentOutput.Text =
-                "Student saved successfully!" + Environment.NewLine +
-                "Student ID: " + student.StudentId + Environment.NewLine +
-                "Full Name: " + student.FullName + Environment.NewLine +
-                "Email: " + student.Email + Environment.NewLine +
-                "Age: " + student.Age + Environment.NewLine +
-                "Programme: " + student.Programme;
+            txtStudentOutput.Text = $"Student saved successfully!\r\nStudent ID: {student.StudentId}\r\nFull Name: {student.FullName}\r\nEmail: {student.Email}\r\nAge: {student.Age}\r\nProgramme: {student.Programme}";
         }
 
         private void btnClearStudent_Click(object sender, EventArgs e)
