@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ULMSWinFormsApp.Forms
@@ -15,14 +16,10 @@ namespace ULMSWinFormsApp.Forms
             InitializeComponent();
         }
 
-        private void btnGenerateReport_Click(object sender, EventArgs e)
+        private async void btnGenerateReport_Click(object sender, EventArgs e)
         {
-            // Intentional weak validation and slow processing for testing purposes
             string reportType = cmbReportType.Text;
             string studentId = txtReportStudentId.Text;
-
-            // Intentional poor performance simulation
-            Thread.Sleep(4000);
 
             StringBuilder report = new StringBuilder();
 
@@ -43,7 +40,7 @@ namespace ULMSWinFormsApp.Forms
                 report.AppendLine("Subject 1: 78");
                 report.AppendLine("Subject 2: 65");
                 report.AppendLine("Subject 3: 80");
-                report.AppendLine("Average: 169");
+                report.AppendLine("Average: 74%");
             }
             else if (reportType == "Enrollment Report")
             {
@@ -57,6 +54,11 @@ namespace ULMSWinFormsApp.Forms
             }
 
             txtReportOutput.Text = report.ToString();
+        }
+
+        private void delay(int v)
+        {
+            throw new NotImplementedException();
         }
 
         private void btnClearReport_Click(object sender, EventArgs e)

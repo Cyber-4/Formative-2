@@ -18,36 +18,34 @@ namespace ULMSWinFormsApp.Forms
 
         private void btnCalculateResults_Click(object sender, EventArgs e)
         {
-            // Intentional weak validation and faulty average logic for testing purposes
             MarkRecord record = new MarkRecord();
-
             record.StudentId = txtMarkStudentId.Text;
             record.StudentName = txtMarkStudentName.Text;
-            record.Subject1 = Convert.ToDouble(txtSubject1.Text);
-            record.Subject2 = Convert.ToDouble(txtSubject2.Text);
-            record.Subject3 = Convert.ToDouble(txtSubject3.Text);
 
-            // Intentional faulty calculation
-            record.Average = record.Subject1 + record.Subject2 + record.Subject3 / 3;
-
-            if (record.Average >= 50)
+            // Validation & Boundary Checks
+            if (!double.TryParse(txtSubject1.Text, out double sub1) ||
+                !double.TryParse(txtSubject2.Text, out double sub2) ||
+                !double.TryParse(txtSubject3.Text, out double sub3))
             {
-                record.ResultStatus = "PASS";
-            }
-            else
-            {
-                record.ResultStatus = "FAIL";
+                MessageBox.Show("Please enter valid numeric values for all subjects.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
-            txtMarksOutput.Text =
-                "Marks processed successfully!" + Environment.NewLine +
-                "Student ID: " + record.StudentId + Environment.NewLine +
-                "Student Name: " + record.StudentName + Environment.NewLine +
-                "Subject 1: " + record.Subject1 + Environment.NewLine +
-                "Subject 2: " + record.Subject2 + Environment.NewLine +
-                "Subject 3: " + record.Subject3 + Environment.NewLine +
-                "Average: " + record.Average + Environment.NewLine +
-                "Final Result: " + record.ResultStatus;
+            if (sub1 < 0 || sub1 > 100 || sub2 < 0 || sub2 > 100 || sub3 < 0 || sub3 > 100)
+            {
+                MessageBox.Show("Marks must be between 0 and 100.", "Boundary Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            record.Subject1 = sub1;
+            record.Subject2 = sub2;
+            record.Subject3 = sub3;
+
+            // Corrected BODMAS logic
+            record.Average = (record.Subject1 + record.Subject2 + record.Subject3) / 3;
+            record.ResultStatus = record.Average >= 50 ? "PASS" : "FAIL";
+
+            txtMarksOutput.Text = $"Marks processed successfully!\r\nStudent ID: {record.StudentId}\r\nStudent Name: {record.StudentName}\r\nAverage: {Math.Round(record.Average, 2)}\r\nFinal Result: {record.ResultStatus}";
         }
 
         private void btnClearMarks_Click(object sender, EventArgs e)
